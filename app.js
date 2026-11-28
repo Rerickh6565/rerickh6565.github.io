@@ -293,6 +293,7 @@ function goRoom(room, senderId) {
   $('#roomOn').textContent = 'ON ' + info.on + '명';
 
   renderSenders();
+  closeChipPanels();
   renderChat();
   switchTab('chat');
   fetchRoom(room);
@@ -346,6 +347,67 @@ function renderSenders() {
     }
     mBox.appendChild(b);
   });
+
+  renderSenderToggle();
+  syncTopbarHeight();
+}
+
+/* ───────── 접이식 칩 패널 (내 이름 / 멘션) ───────── */
+
+const CHIP_PANELS = {
+  sender:  { btn: '#senderToggle',  panel: '#senderPanel' },
+  mention: { btn: '#mentionToggle', panel: '#mentionPanel' }
+};
+
+/* 입력창 위 배지에 지금 고른 내 이름을 그대로 보여 줍니다. */
+function renderSenderToggle() {
+  const value = $('#senderToggleValue');
+  const btn = $('#senderToggle');
+  if (!value || !btn) return;
+
+  const s = SENDER_BY_ID[state.ui.sender] || SENDERS[0];
+  value.textContent = '';
+  if (CHIP_AVATARS[s.id]) {
+    value.appendChild(chipAvatarImg(s.id));
+  } else {
+    const emoji = document.createElement('span');
+    emoji.className = 'toggle-emoji';
+    emoji.textContent = s.emoji;
+    value.appendChild(emoji);
+  }
+  const name = document.createElement('span');
+  name.className = 'toggle-name';
+  name.textContent = s.short || s.name;
+  value.appendChild(name);
+  btn.setAttribute('aria-label', '내 이름: ' + s.name + ' — 눌러서 바꾸기');
+}
+
+/* which: 'sender' | 'mention' | null(모두 접기) */
+function setChipPanel(which) {
+  Object.keys(CHIP_PANELS).forEach(key => {
+    const btn = $(CHIP_PANELS[key].btn);
+    const panel = $(CHIP_PANELS[key].panel);
+    if (!btn || !panel) return;
+    const open = key === which;
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+}
+
+function toggleChipPanel(which) {
+  const btn = $(CHIP_PANELS[which].btn);
+  const open = !!btn && btn.getAttribute('aria-expanded') === 'true';
+  setChipPanel(open ? null : which);
+}
+
+function closeChipPanels() { setChipPanel(null); }
+
+/* 상단 헤더 높이가 바뀌어도 탭이 겹치지 않게 sticky 위치를 맞춥니다. */
+function syncTopbarHeight() {
+  const bar = document.querySelector('.topbar');
+  if (!bar) return;
+  const h = Math.round(bar.getBoundingClientRect().height);
+  if (h > 0) document.documentElement.style.setProperty('--topbar-h', h + 'px');
 }
 
 function messageEl(m) {
@@ -809,12 +871,17 @@ function bind() {
   // 회의실 방 탭
   $$('.room-tab').forEach(b => b.addEventListener('click', () => goRoom(b.dataset.room)));
 
-  // 발신 / 멘션 칩
+  // 입력창 위 토글 바 — 누르면 칩 목록이 펼쳐지고 다시 누르면 접힘
+  $('#senderToggle').addEventListener('click', () => toggleChipPanel('sender'));
+  $('#mentionToggle').addEventListener('click', () => toggleChipPanel('mention'));
+
+  // 발신 / 멘션 칩 — 고르면 바로 접힙니다.
   $('#senderChips').addEventListener('click', e => {
     const chip = e.target.closest('.sender-chip');
     if (!chip) return;
     state.ui.sender = chip.dataset.sender;
     renderSenders();
+    closeChipPanels();
     save();
   });
 
@@ -824,6 +891,7 @@ function bind() {
     const input = $('#chatInput');
     const mention = chip.dataset.mention + ' ';
     input.value = input.value ? input.value.replace(/\s+$/, '') + ' ' + mention : mention;
+    closeChipPanels();
     input.focus();
     autoGrow(input);
   });
@@ -844,8 +912,17 @@ function bind() {
     if (!text) return;
     input.value = '';
     autoGrow(input);
+    closeChipPanels();
     sendMessage(text);
   });
+
+  // Esc 로 펼쳐 둔 칩 목록을 접습니다.
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeChipPanels();
+  });
+
+  window.addEventListener('resize', syncTopbarHeight);
+  window.addEventListener('orientationchange', () => setTimeout(syncTopbarHeight, 120));
 
   // 작업
   $('#taskForm').addEventListener('submit', e => {
@@ -1079,6 +1156,7 @@ function init() {
   load();
   applyMapUI();
   renderSenders();
+  syncTopbarHeight();
   renderTasks();
   renderStaff();
   renderMemos();

@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="자비스 비서실">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20y%3D%270.9em%27%20font-size%3D%2788%27%3E%F0%9F%91%91%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=20261128p">
+<link rel="stylesheet" href="styles.css?v=20261128q">
 <script>
 /* 한 번 입장한 기기면 잠금 화면이 번쩍이지 않도록 미리 열어 둔다(실제 확인은 app.js에서 해시 비교). */
 try { if (localStorage.getItem('jarvisOffice.gate.v1')) document.documentElement.className += ' unlocked'; } catch (e) {}
@@ -165,12 +165,23 @@ try { if (localStorage.getItem('jarvisOffice.gate.v1')) document.documentElement
       <div class="messages" id="messages" aria-live="polite"></div>
 
       <div class="composer">
-        <div class="chip-row">
-          <span class="row-label">내 이름</span>
+        <div class="chip-bar" role="toolbar" aria-label="발신 이름과 멘션">
+          <button class="chip-toggle-btn name-toggle" id="senderToggle" type="button"
+                  aria-expanded="false" aria-controls="senderPanel">
+            <span class="toggle-label">내 이름</span>
+            <span class="toggle-value" id="senderToggleValue">👑 야베스</span>
+            <span class="toggle-caret" aria-hidden="true">▾</span>
+          </button>
+          <button class="chip-toggle-btn mention-toggle" id="mentionToggle" type="button"
+                  aria-expanded="false" aria-controls="mentionPanel">
+            <span class="toggle-value">@ 멘션</span>
+            <span class="toggle-caret" aria-hidden="true">▾</span>
+          </button>
+        </div>
+        <div class="chip-panel" id="senderPanel" role="group" aria-label="내 이름 선택" hidden>
           <div class="chips" id="senderChips"></div>
         </div>
-        <div class="chip-row">
-          <span class="row-label">멘션</span>
+        <div class="chip-panel" id="mentionPanel" role="group" aria-label="멘션 선택" hidden>
           <div class="chips" id="mentionChips"></div>
         </div>
         <form class="input-row" id="chatForm">
@@ -293,6 +304,6 @@ try { if (localStorage.getItem('jarvisOffice.gate.v1')) document.documentElement
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <noscript><p style="padding:20px;text-align:center">이 페이지는 자바스크립트가 필요해요.</p></noscript>
-<script src="app.js?v=20261128p"></script>
+<script src="app.js?v=20261128q"></script>
 </body>
 </html>

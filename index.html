@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="자비스 비서실">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20y%3D%270.9em%27%20font-size%3D%2788%27%3E%F0%9F%91%91%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=20261128v">
+<link rel="stylesheet" href="styles.css?v=20261128w">
 <script>
 /* 한 번 입장한 기기면 잠금 화면이 번쩍이지 않도록 미리 열어 둔다(실제 확인은 app.js에서 해시 비교). */
 try { if (localStorage.getItem('jarvisOffice.gate.v1')) document.documentElement.className += ' unlocked'; } catch (e) {}
@@ -205,7 +205,7 @@ try { if (localStorage.getItem('jarvisOffice.gate.v1')) document.documentElement
         <h2>비서현황</h2>
         <span class="count">9명</span>
       </div>
-      <p class="section-sub">각 비서를 누르면 그 이름으로 회의실에 말을 걸 수 있어요.</p>
+      <p class="section-sub">각 비서를 누르면 회의실 입력창에 그 비서를 부르는 @이름이 들어가요.</p>
       <div class="staff-list" id="staffList"></div>
     </section>
 
@@ -264,8 +264,8 @@ try { if (localStorage.getItem('jarvisOffice.gate.v1')) document.documentElement
           <li>가족에게 이 페이지 주소를 보내요: <strong>https://ansdiqptm-prog.github.io/</strong></li>
           <li>각자 폰에서 링크를 열면 <strong>입장 암호</strong>를 한 번 묻습니다. 가족에게 따로 알려 준 암호를 넣으면 열리고, 그다음부터는 바로 열려요.</li>
           <li>암호를 넣으면 위에 <strong>🟢 실시간 연결</strong>이 자동으로 켜져요. 따로 가입하지 않아도 돼요.</li>
-          <li>회의실에서 아래 <strong>발신</strong> 칩을 자기 이름(엄마 · 아빠 · 동생)으로 고르고 말해요.</li>
-          <li>대장님(야베스)은 👑 야베스로 말하고, 필요한 비서를 <strong>@이름</strong>으로 불러요.</li>
+          <li>회의실에서 말하면 발신은 항상 <strong>👑 야베스</strong>로 올라갑니다.</li>
+          <li>필요한 비서는 <strong>@이름</strong>으로 부르면 그 비서가 달려갑니다.</li>
         </ol>
         <p class="hint">링크와 입장 암호를 아는 사람은 대화를 보고 쓸 수 있어요. 공개 게시물에는 링크·암호를 올리지 마세요.</p>
       </div>
@@ -295,6 +295,6 @@ try { if (localStorage.getItem('jarvisOffice.gate.v1')) document.documentElement
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <noscript><p style="padding:20px;text-align:center">이 페이지는 자바스크립트가 필요해요.</p></noscript>
-<script src="app.js?v=20261128v"></script>
+<script src="app.js?v=20261128w"></script>
 </body>
 </html>

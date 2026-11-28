@@ -913,12 +913,20 @@ function bind() {
     }
   });
 
-  // 비서현황 → 그 비서 이름으로 말 걸기
+  // 비서현황 → 그 비서 이름을 멘션으로 넣고 말 걸기 (발신은 항상 야베스)
   $('#staffList').addEventListener('click', e => {
     const card = e.target.closest('.staff');
     if (!card) return;
-    goRoom('command', card.dataset.staff);
-    toast(SENDER_BY_ID[card.dataset.staff].name + '에게 말을 걸어 보세요');
+    const staff = SENDER_BY_ID[card.dataset.staff];
+    goRoom('command');
+    if (staff) {
+      const input = $('#chatInput');
+      const mention = '@' + staff.name + ' ';
+      input.value = input.value ? input.value.replace(/\s+$/, '') + ' ' + mention : mention;
+      input.focus();
+      autoGrow(input);
+    }
+    toast((staff ? staff.name : '비서') + '에게 말을 걸어 보세요');
   });
 
   // 메모

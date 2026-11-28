@@ -884,20 +884,6 @@ main { flex: 1; }
 
 .chip-toggle-btn[aria-expanded="true"] .toggle-caret { transform: rotate(180deg); }
 
-/* 지금 고른 내 이름 배지 — 고른 칩과 같은 진한 색으로 보여 줍니다. */
-.name-toggle {
-  background: var(--cream-grad);
-  border-color: #5E3B1D;
-  color: #FFF6E6;
-  box-shadow: 0 4px 10px rgba(120, 80, 40, .22);
-}
-
-.name-toggle .toggle-label { color: #F3DDBB; }
-.name-toggle .toggle-emoji { font-size: 12px; }
-.name-toggle .chip-avatar { width: 16px; height: 16px; flex: 0 0 16px; }
-.name-toggle:hover { filter: brightness(1.06); }
-.name-toggle[aria-expanded="true"] { box-shadow: 0 0 0 3px rgba(140, 92, 46, .16), 0 4px 10px rgba(120, 80, 40, .22); }
-
 .mention-toggle {
   background: #FAF2E3;
   border-style: dashed;
@@ -934,7 +920,6 @@ main { flex: 1; }
   gap: 5px;
 }
 
-.sender-chip,
 .mention-chip {
   display: inline-flex;
   align-items: center;
@@ -954,13 +939,6 @@ main { flex: 1; }
   color: #8B6C44;
   border-style: dashed;
   border-color: #E4D2B4;
-}
-
-.sender-chip.active {
-  background: var(--cream-grad);
-  border-color: #5E3B1D;
-  color: #FFF6E6;
-  box-shadow: 0 4px 10px rgba(120, 80, 40, .24);
 }
 
 .mention-chip:hover { background: #F6EAD6; }

@@ -122,7 +122,7 @@ const SEED_TASKS = [
 const WELCOME = {
   command: [
     { sender: 'jarvis', text: '대장님, 비서실 문 열었어요. @체험단비서 처럼 이름을 부르면 그 비서가 바로 달려갑니다.', off: 6 },
-    { sender: 'jarvis', text: '가족은 이 링크만 열면 돼요. 아래 발신에서 자기 이름(엄마·아빠·동생)을 고르면 그 이름으로 말합니다.', off: 5 },
+    { sender: 'jarvis', text: '가족은 이 링크만 열면 돼요. 입장 암호를 넣고 들어오면 같은 대화를 실시간으로 함께 봅니다.', off: 5 },
     { sender: 'jarvis', text: '오늘 일은 작업실에 모아 뒀고, DB가 연결돼 있어서 가족 모두가 같은 대화를 실시간으로 봐요.', off: 4 }
   ],
   meeting: [
@@ -136,11 +136,14 @@ const WELCOME = {
 const STORE_KEY = 'jarvisOffice.v1';
 const CHAT_KEY = 'jarvisOffice.chat.v1';
 
+/* 발신자는 이 방에서 항상 야베스로 고정합니다. 예전 화면에서 다른 이름을 골라 둔 기기도 되돌립니다. */
+const MY_SENDER_ID = 'yabes';
+
 /* ───────── 상태 ───────── */
 
 const state = {
   config: { dbUrl: '' },
-  ui: { tab: 'map', style: 'clay', motion: true, room: 'command', sender: 'yabes' },
+  ui: { tab: 'map', style: 'clay', motion: true, room: 'command', sender: MY_SENDER_ID },
   tasks: [],
   memos: [],
   chat: { meeting: [], command: [], lounge: [] },
@@ -162,6 +165,7 @@ function load() {
   if (saved.config && typeof saved.config.dbUrl === 'string') state.config.dbUrl = saved.config.dbUrl;
   if (!state.config.dbUrl) state.config.dbUrl = DEFAULT_DB_URL;
   if (saved.ui) Object.assign(state.ui, saved.ui);
+  state.ui.sender = MY_SENDER_ID;
   if (Array.isArray(saved.tasks) && saved.tasks.length) state.tasks = saved.tasks;
   else state.tasks = SEED_TASKS.map(t => Object.assign({}, t, { tags: t.tags.slice() }));
   state.memos = Array.isArray(saved.memos) ? saved.memos : [];
@@ -282,10 +286,10 @@ function toggleMotion() {
 
 /* ───────── 회의실 ───────── */
 
-function goRoom(room, senderId) {
+function goRoom(room) {
   if (!ROOMS[room]) room = 'command';
   state.ui.room = room;
-  if (senderId) state.ui.sender = senderId;
+  state.ui.sender = MY_SENDER_ID;
 
   $$('.room-tab').forEach(b => b.classList.toggle('active', b.dataset.room === room));
   const info = ROOMS[room];
@@ -302,26 +306,6 @@ function goRoom(room, senderId) {
 }
 
 function renderSenders() {
-  const box = $('#senderChips');
-  box.innerHTML = '';
-  SENDERS.forEach(s => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'sender-chip' + (s.id === state.ui.sender ? ' active' : '');
-    b.dataset.sender = s.id;
-    const src = CHIP_AVATARS[s.id];
-    if (src) {
-      b.classList.add('has-avatar');
-      b.appendChild(chipAvatarImg(s.id));
-      const label = document.createElement('span');
-      label.textContent = s.short || s.name;
-      b.appendChild(label);
-    } else {
-      b.textContent = s.emoji + ' ' + (s.short || s.name);
-    }
-    box.appendChild(b);
-  });
-
   const mBox = $('#mentionChips');
   mBox.innerHTML = '';
   const first = document.createElement('button');
@@ -348,36 +332,14 @@ function renderSenders() {
     mBox.appendChild(b);
   });
 
-  renderSenderToggle();
   syncTopbarHeight();
 }
 
-/* ───────── 접이식 칩 패널 (내 이름 / 멘션) ───────── */
+/* ───────── 접이식 칩 패널 (멘션) ───────── */
 
 const CHIP_PANELS = {
-  sender:  { btn: '#senderToggle',  panel: '#senderPanel' },
   mention: { btn: '#mentionToggle', panel: '#mentionPanel' }
 };
-
-/* 입력창 위 배지에 지금 고른 내 이름을 그대로 보여 줍니다. */
-function renderSenderToggle() {
-  const value = $('#senderToggleValue');
-  const btn = $('#senderToggle');
-  if (!value || !btn) return;
-
-  const s = SENDER_BY_ID[state.ui.sender] || SENDERS[0];
-  const hasImg = !!CHIP_AVATARS[s.id];
-  const label = (hasImg ? '' : s.emoji + ' ') + (s.short || s.name);
-  value.textContent = '';
-  if (hasImg) {
-    value.appendChild(chipAvatarImg(s.id));
-  }
-  const name = document.createElement('span');
-  name.className = 'toggle-name';
-  name.textContent = label;
-  value.appendChild(name);
-  btn.setAttribute('aria-label', '내 이름: ' + s.name + ' — 눌러서 바꾸기');
-}
 
 /* which: 'sender' | 'mention' | null(모두 접기) */
 function setChipPanel(which) {
@@ -869,19 +831,9 @@ function bind() {
   $$('.room-tab').forEach(b => b.addEventListener('click', () => goRoom(b.dataset.room)));
 
   // 입력창 위 토글 바 — 누르면 칩 목록이 펼쳐지고 다시 누르면 접힘
-  $('#senderToggle').addEventListener('click', () => toggleChipPanel('sender'));
   $('#mentionToggle').addEventListener('click', () => toggleChipPanel('mention'));
 
-  // 발신 / 멘션 칩 — 고르면 바로 접힙니다.
-  $('#senderChips').addEventListener('click', e => {
-    const chip = e.target.closest('.sender-chip');
-    if (!chip) return;
-    state.ui.sender = chip.dataset.sender;
-    renderSenders();
-    closeChipPanels();
-    save();
-  });
-
+  // 멘션 칩 — 고르면 바로 접힙니다.
   $('#mentionChips').addEventListener('click', e => {
     const chip = e.target.closest('.mention-chip');
     if (!chip) return;
@@ -1149,7 +1101,6 @@ function bindGate() {
 /* ───────── 시작 ───────── */
 
 function init() {
-  const firstVisit = !localStorage.getItem(STORE_KEY);
   load();
   applyMapUI();
   renderSenders();
@@ -1161,7 +1112,7 @@ function init() {
   // 저장된 탭/방 상태 복원
   const tab = state.ui.tab || 'map';
   if (!ROOMS[state.ui.room]) state.ui.room = 'command';
-  goRoom(state.ui.room, state.ui.sender);
+  goRoom(state.ui.room);
   switchTab(tab === 'chat' ? 'chat' : tab);
 
   bind();
@@ -1173,8 +1124,6 @@ function init() {
   } else {
     setConnected(false, '아직 연결되지 않았어요. 주소를 넣으면 가족과 실시간으로 같이 써요.', '');
   }
-
-  if (firstVisit) toast('회의실 발신에서 내 이름(엄마·아빠·동생)을 먼저 골라 주세요');
 }
 
 function boot() {

@@ -15,12 +15,13 @@ const DB_ROOT = '/office_fam_7x9k2m4p8q';
 const PRESENCE_ROOT = '/presence_fam_7x9k2m4p8q';
 
 const SENDERS = [
-  { id: 'yabes',  name: '야베스',    short: '야베스', emoji: '👑', role: '대장님',   human: true },
+  { id: 'yabes',  name: '야베스',    short: '야베스', emoji: '👑', role: '대장님',   human: true,
+    avatar: 'assets/yabes-avatar.jpg?v=20261128o' },
   { id: 'mom',    name: '엄마',      short: '엄마',   emoji: '🌷', role: '가족',     human: true },
   { id: 'dad',    name: '아빠',      short: '아빠',   emoji: '🌳', role: '가족',     human: true },
   { id: 'bro',    name: '동생',      short: '동생',   emoji: '🐣', role: '가족',     human: true },
   { id: 'jarvis', name: '자비스',    short: '자비스', emoji: '🤵', role: '메인 비서',
-    avatar: 'assets/jarvis-avatar.jpg?v=20261128n' },
+    avatar: 'assets/jarvis-avatar.jpg?v=20261128o' },
   { id: 'trial',  name: '체험단비서', short: '체험단', emoji: '🛍️', role: '체험단' },
   { id: 'gift',   name: '경품비서',   short: '경품',   emoji: '🎁', role: '경품' },
   { id: 'cal',    name: '일정비서',   short: '일정',   emoji: '📅', role: '일정' },
@@ -33,7 +34,10 @@ const SENDER_BY_ID = SENDERS.reduce((acc, s) => { acc[s.id] = s; return acc; }, 
 const AVATARS = SENDERS.reduce((acc, s) => { if (s.avatar) acc[s.id] = s.avatar; return acc; }, {});
 
 /* 작은 칩용은 얼굴이 더 크게 보이는 컷을 따로 씁니다. */
-const CHIP_AVATARS = { jarvis: 'assets/jarvis-avatar-chip.png?v=20261128n' };
+const CHIP_AVATARS = {
+  yabes:  'assets/yabes-avatar-chip.png?v=20261128o',
+  jarvis: 'assets/jarvis-avatar-chip.png?v=20261128o'
+};
 
 function chipAvatarImg(id) {
   const src = CHIP_AVATARS[id];
@@ -85,7 +89,7 @@ const STAFF = [
     note: '가족 대화방에서 이야기하고, 궁금한 건 자비스에게 물어봐요.'
   },
   { id: 'jarvis', name: '자비스',     emoji: '🤵', role: '메인 비서', state: '대기 중', cls: '',
-    avatar: 'assets/jarvis-avatar.jpg?v=20261128n',
+    avatar: 'assets/jarvis-avatar.jpg?v=20261128o',
     note: '일 지휘 · 보고 · 일정 관리. 비서실 전체를 봐요.' },
   { id: 'trial',  name: '체험단비서', emoji: '🛍️', role: '체험단', state: '작업 중', cls: 'busy',
     note: '5개 사 공고를 훑고 조건 맞는 것만 신청해요.' },

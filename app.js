@@ -366,9 +366,10 @@ function renderSenderToggle() {
   if (!value || !btn) return;
 
   const s = SENDER_BY_ID[state.ui.sender] || SENDERS[0];
-  const label = s.emoji + ' ' + (s.short || s.name);
+  const hasImg = !!CHIP_AVATARS[s.id];
+  const label = (hasImg ? '' : s.emoji + ' ') + (s.short || s.name);
   value.textContent = '';
-  if (CHIP_AVATARS[s.id]) {
+  if (hasImg) {
     value.appendChild(chipAvatarImg(s.id));
   }
   const name = document.createElement('span');

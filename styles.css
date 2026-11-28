@@ -702,6 +702,9 @@ main { flex: 1; }
   scroll-behavior: smooth;
 }
 
+/* 대화가 적어도 입력창 바로 위에 붙어 있도록(위쪽 빈 공간을 대화 쪽으로) */
+.messages > :first-child { margin-top: auto; }
+
 .msg { display: flex; gap: 8px; align-items: flex-start; }
 .msg.me { flex-direction: row-reverse; }
 

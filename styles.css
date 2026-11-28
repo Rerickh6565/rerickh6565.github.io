@@ -697,6 +697,7 @@ main { flex: 1; }
   gap: 12px;
   padding: 14px 2px 12px;
   overflow-y: auto;
+  max-height: 52vh;
   min-height: 240px;
   scroll-behavior: smooth;
 }
@@ -1541,7 +1542,7 @@ main { flex: 1; }
   .room-tabs { padding: 2px; }
   .room-tab { font-size: 11.5px; padding: 6px 3px; }
   .room-head { padding: 8px 3px 6px; font-size: 12px; }
-  .messages { min-height: 200px; padding: 10px 2px 8px; gap: 10px; }
+  .messages { min-height: 200px; max-height: 60dvh; padding: 10px 2px 8px; gap: 10px; }
   .msg-body { max-width: 82%; }
   .composer { padding-top: 6px; }
   .chip-panel { max-height: 26dvh; padding: 7px 8px; }

@@ -812,7 +812,19 @@ main { flex: 1; }
   bottom: 0;
   margin-top: auto;
   padding-top: 8px;
-  background: linear-gradient(to bottom, rgba(252, 246, 235, .4), var(--app) 40%);
+  /* 대화가 이 아래로 지나가도 글자가 비치지 않게 바탕은 불투명하게, 위쪽만 살짝 페이드 */
+  background: var(--app);
+}
+
+.composer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -14px;
+  height: 14px;
+  background: linear-gradient(to bottom, rgba(252, 246, 235, 0), var(--app));
+  pointer-events: none;
 }
 
 /* 입력창 위 한 줄 토글 바 — 평소엔 이 줄만 보이고, 누르면 아래로 칩 목록이 펼쳐집니다. */
@@ -901,8 +913,9 @@ main { flex: 1; }
 .chip-panel {
   margin: 0 0 8px;
   padding: 8px 9px;
-  background: rgba(255, 253, 248, .82);
+  background: #FFFDF8;
   border: 1px solid #EFE2CC;
+  box-shadow: 0 6px 16px rgba(120, 86, 46, .08);
   border-radius: 14px;
   max-height: 30vh;
   overflow-y: auto;

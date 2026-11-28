@@ -366,18 +366,14 @@ function renderSenderToggle() {
   if (!value || !btn) return;
 
   const s = SENDER_BY_ID[state.ui.sender] || SENDERS[0];
+  const label = s.emoji + ' ' + (s.short || s.name);
   value.textContent = '';
   if (CHIP_AVATARS[s.id]) {
     value.appendChild(chipAvatarImg(s.id));
-  } else {
-    const emoji = document.createElement('span');
-    emoji.className = 'toggle-emoji';
-    emoji.textContent = s.emoji;
-    value.appendChild(emoji);
   }
   const name = document.createElement('span');
   name.className = 'toggle-name';
-  name.textContent = s.short || s.name;
+  name.textContent = label;
   value.appendChild(name);
   btn.setAttribute('aria-label', '내 이름: ' + s.name + ' — 눌러서 바꾸기');
 }

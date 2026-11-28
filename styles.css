@@ -452,6 +452,16 @@ main { flex: 1; }
   box-shadow: 0 4px 10px rgba(140, 86, 80, .22);
 }
 
+/* 문투 — 자비스 옆에 작게 앉는 서브 비서 */
+.flat-char.sub {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 10px;
+  font-size: 15px;
+  background: linear-gradient(155deg, #E2E9FA 0%, #C6D6F2 100%);
+  color: #3E4E7C;
+}
+
 .flat-ghost {
   position: relative;
   z-index: 2;
@@ -718,6 +728,7 @@ main { flex: 1; }
 .avatar.a-gift   { background: linear-gradient(155deg, #FBE3E6, #F7CBD2); }
 .avatar.a-cal    { background: linear-gradient(155deg, #DDEDE3, #C6E3D2); }
 .avatar.a-review { background: linear-gradient(155deg, #FDF0CB, #F8DFA0); }
+.avatar.a-moontwo { background: linear-gradient(155deg, #E2E9FA, #C6D6F2); color: #3E4E7C; }
 
 /* 자비스 프로필 사진 — 원형 칸을 사진이 꽉 채웁니다. */
 .avatar.has-img,

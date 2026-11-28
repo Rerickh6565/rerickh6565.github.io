@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="자비스 비서실">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20y%3D%270.9em%27%20font-size%3D%2788%27%3E%F0%9F%91%91%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=20261128o">
+<link rel="stylesheet" href="styles.css?v=20261128p">
 <script>
 /* 한 번 입장한 기기면 잠금 화면이 번쩍이지 않도록 미리 열어 둔다(실제 확인은 app.js에서 해시 비교). */
 try { if (localStorage.getItem('jarvisOffice.gate.v1')) document.documentElement.className += ' unlocked'; } catch (e) {}
@@ -59,7 +59,7 @@ try { if (localStorage.getItem('jarvisOffice.gate.v1')) document.documentElement
     <section class="panel" id="panel-map" role="tabpanel" aria-labelledby="tab-map">
       <div class="hero">
         <span class="hero-tag">🏰 자비스 비서실 본부</span>
-        <h2>대장님, 비서 4명이 대기 중이에요</h2>
+        <h2>대장님, 비서 6명이 대기 중이에요</h2>
         <p>방을 눌러 들어가 보세요. 엄마·아빠·동생도 같은 링크로 함께 쓸 수 있어요.</p>
       </div>
 
@@ -73,7 +73,7 @@ try { if (localStorage.getItem('jarvisOffice.gate.v1')) document.documentElement
 
       <div class="map-chips">
         <span class="chip"><span class="dot-green" aria-hidden="true"></span>3개 방 가동</span>
-        <span class="chip">👥 ON 5명</span>
+        <span class="chip">👥 ON 6명</span>
       </div>
 
       <div class="map-stage style-clay moving" id="mapStage">
@@ -83,15 +83,16 @@ try { if (localStorage.getItem('jarvisOffice.gate.v1')) document.documentElement
           <button class="flat-room flat-command" type="button" data-room="command">
             <span class="flat-top">
               <span class="flat-badge">👑 지휘실</span>
-              <span class="flat-on">ON 5명</span>
+              <span class="flat-on">ON 6명</span>
             </span>
             <span class="flat-scene">
               <span class="flat-desk" aria-hidden="true"></span>
               <span class="flat-ghost">🛍️</span>
-              <span class="flat-char has-img"><img src="assets/jarvis-avatar.jpg?v=20261128o" alt="자비스" width="40" height="40" loading="eager" decoding="async"></span>
+              <span class="flat-char has-img"><img src="assets/jarvis-avatar.jpg?v=20261128p" alt="자비스" width="40" height="40" loading="eager" decoding="async"></span>
+              <span class="flat-char sub" aria-label="문투">🤖</span>
               <span class="flat-ghost">🎁</span>
             </span>
-            <span class="flat-name">자비스가 여기서 일을 지휘해요</span>
+            <span class="flat-name">자비스·문투가 여기서 일을 지휘해요</span>
           </button>
 
           <span class="flat-row">
@@ -135,7 +136,7 @@ try { if (localStorage.getItem('jarvisOffice.gate.v1')) document.documentElement
             <strong>지휘실</strong>
             <small>일 지시하고 보고받는 방</small>
           </span>
-          <span class="room-on">ON 5명</span>
+          <span class="room-on">ON 6명</span>
         </button>
         <button class="room-card" type="button" data-room="lounge">
           <span class="room-emoji">☕</span>
@@ -158,7 +159,7 @@ try { if (localStorage.getItem('jarvisOffice.gate.v1')) document.documentElement
 
       <div class="room-head">
         <span id="roomTitle">🎯 지휘실</span>
-        <span class="room-on" id="roomOn">ON 5명</span>
+        <span class="room-on" id="roomOn">ON 6명</span>
       </div>
 
       <div class="messages" id="messages" aria-live="polite"></div>
@@ -200,7 +201,7 @@ try { if (localStorage.getItem('jarvisOffice.gate.v1')) document.documentElement
     <section class="panel hidden" id="panel-status" role="tabpanel" aria-labelledby="tab-status">
       <div class="section-head">
         <h2>비서현황</h2>
-        <span class="count">8명</span>
+        <span class="count">9명</span>
       </div>
       <p class="section-sub">각 비서를 누르면 그 이름으로 회의실에 말을 걸 수 있어요.</p>
       <div class="staff-list" id="staffList"></div>
@@ -292,6 +293,6 @@ try { if (localStorage.getItem('jarvisOffice.gate.v1')) document.documentElement
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <noscript><p style="padding:20px;text-align:center">이 페이지는 자바스크립트가 필요해요.</p></noscript>
-<script src="app.js?v=20261128o"></script>
+<script src="app.js?v=20261128p"></script>
 </body>
 </html>

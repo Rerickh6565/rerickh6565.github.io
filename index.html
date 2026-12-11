@@ -1,299 +1,262 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>👑 자비스 비서실 · 가족 공용</title>
-<meta name="description" content="가족 합동 비서실 — 오피스 맵, 회의실, 작업실, 비서현황, 메모 (야베스님이 총괄)">
-<meta name="theme-color" content="#F7EDDC">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="자비스 비서실">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20y%3D%270.9em%27%20font-size%3D%2788%27%3E%F0%9F%91%91%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=20261128w">
+<meta content="가족 합동 비서실 — 오피스 맵, 회의실, 작업실, 비서현황, 메모 (야베스님이 총괄)" name="description"/>
+<meta content="#F7EDDC" name="theme-color"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="자비스 비서실" name="apple-mobile-web-app-title"/>
+<link href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20y%3D%270.9em%27%20font-size%3D%2788%27%3E%F0%9F%91%91%3C/text%3E%3C/svg%3E" rel="icon"/>
+<link href="styles.css?v=20261128w" rel="stylesheet"/>
 <script>
 /* 한 번 입장한 기기면 잠금 화면이 번쩍이지 않도록 미리 열어 둔다(실제 확인은 app.js에서 해시 비교). */
 try { if (localStorage.getItem('jarvisOffice.gate.v1')) document.documentElement.className += ' unlocked'; } catch (e) {}
 </script>
-</head>
+<meta content="bdNioslSoAn6NJJo7l3TGkG4eqJRIUrcVi1VZ9fV5u4" name="google-site-verification"/><meta content="BFA2582939AB98C81574941CA827FD33" name="msvalidate.01"/></head>
 <body>
-
 <!-- ───────── 입장 잠금 ───────── -->
-<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
-  <form class="gate-card" id="gateForm" autocomplete="off">
-    <div class="gate-emoji" aria-hidden="true">🔒</div>
-    <h2 id="gateTitle">가족 비서실 입장 암호를 입력하세요</h2>
-    <p class="gate-sub">가족에게만 알려 준 암호를 넣으면 열려요. 한 번 열면 이 기기에서는 다시 묻지 않아요.</p>
-    <input class="gate-input" id="gateInput" type="password" placeholder="입장 암호" maxlength="40"
-           aria-label="입장 암호" autocomplete="off" autocapitalize="none" spellcheck="false">
-    <button class="gate-btn" type="submit">입장</button>
-    <p class="gate-msg" id="gateMsg" role="status" aria-live="polite"></p>
-    <p class="gate-foot">👑 자비스 비서실 · 가족 공용</p>
-  </form>
+<div aria-labelledby="gateTitle" aria-modal="true" class="gate" id="gate" role="dialog">
+<form autocomplete="off" class="gate-card" id="gateForm">
+<div aria-hidden="true" class="gate-emoji">🔒</div>
+<h2 id="gateTitle">가족 비서실 입장 암호를 입력하세요</h2>
+<p class="gate-sub">가족에게만 알려 준 암호를 넣으면 열려요. 한 번 열면 이 기기에서는 다시 묻지 않아요.</p>
+<input aria-label="입장 암호" autocapitalize="none" autocomplete="off" class="gate-input" id="gateInput" maxlength="40" placeholder="입장 암호" spellcheck="false" type="password"/>
+<button class="gate-btn" type="submit">입장</button>
+<p aria-live="polite" class="gate-msg" id="gateMsg" role="status"></p>
+<p class="gate-foot">👑 자비스 비서실 · 가족 공용</p>
+</form>
 </div>
-
 <div class="app">
-
-  <header class="topbar">
-    <div class="brand">
-      <span class="crown" aria-hidden="true">👑</span>
-      <div class="brand-text">
-        <h1>자비스 비서실</h1>
-        <p class="owner"><span class="owner-dot" aria-hidden="true"></span>가족 공용 · 야베스님이 총괄</p>
-      </div>
-    </div>
-    <button class="badge" id="connBadge" type="button" title="AI한도 &amp; 연결 설정 열기">로컬 모드</button>
-  </header>
-
-  <nav class="tabs" role="tablist" aria-label="비서실 메뉴">
-    <button class="tab active" id="tab-map" role="tab" aria-selected="true" aria-controls="panel-map" data-tab="map">🗺️ 오피스 맵</button>
-    <button class="tab" id="tab-chat" role="tab" aria-selected="false" aria-controls="panel-chat" data-tab="chat">💬 회의실</button>
-    <button class="tab" id="tab-tasks" role="tab" aria-selected="false" aria-controls="panel-tasks" data-tab="tasks">📋 작업실</button>
-    <button class="tab" id="tab-status" role="tab" aria-selected="false" aria-controls="panel-status" data-tab="status">📊 비서현황</button>
-    <button class="tab" id="tab-ai" role="tab" aria-selected="false" aria-controls="panel-ai" data-tab="ai">⚡ AI한도</button>
-    <button class="tab" id="tab-memo" role="tab" aria-selected="false" aria-controls="panel-memo" data-tab="memo">📝 메모</button>
-  </nav>
-
-  <main>
-
-    <!-- ───────── 오피스 맵 ───────── -->
-    <section class="panel" id="panel-map" role="tabpanel" aria-labelledby="tab-map">
-      <div class="hero">
-        <span class="hero-tag">🏰 자비스 비서실 본부</span>
-        <h2>대장님, 비서 6명이 대기 중이에요</h2>
-        <p>방을 눌러 들어가 보세요. 엄마·아빠·동생도 같은 링크로 함께 쓸 수 있어요.</p>
-      </div>
-
-      <div class="map-controls">
-        <div class="seg" role="group" aria-label="맵 스타일">
-          <button class="seg-btn" type="button" data-style="basic">🗺️ 기본</button>
-          <button class="seg-btn active" type="button" data-style="clay">🧸 클레이</button>
-        </div>
-        <button class="chip-toggle active" id="motionBtn" type="button" aria-pressed="true">✨ 움직임 ON</button>
-      </div>
-
-      <div class="map-chips">
-        <span class="chip"><span class="dot-green" aria-hidden="true"></span>3개 방 가동</span>
-        <span class="chip">👥 ON 6명</span>
-      </div>
-
-      <div class="map-stage style-clay moving" id="mapStage">
-        <img class="map-img" src="assets/office-map.jpg" width="1402" height="1122" alt="따뜻한 우드톤의 클레이 오피스 — 왼쪽 대회의실, 가운데 지휘실, 오른쪽 아래 라운지" loading="eager" decoding="async">
-
-        <div class="map-flat">
-          <button class="flat-room flat-command" type="button" data-room="command">
-            <span class="flat-top">
-              <span class="flat-badge">👑 지휘실</span>
-              <span class="flat-on">ON 6명</span>
-            </span>
-            <span class="flat-scene">
-              <span class="flat-desk" aria-hidden="true"></span>
-              <span class="flat-ghost">🛍️</span>
-              <span class="flat-char has-img"><img src="assets/jarvis-avatar.jpg?v=20261128p" alt="자비스" width="40" height="40" loading="eager" decoding="async"></span>
-              <span class="flat-char sub" aria-label="문투">🤖</span>
-              <span class="flat-ghost">🎁</span>
-            </span>
-            <span class="flat-name">자비스·문투가 여기서 일을 지휘해요</span>
-          </button>
-
-          <span class="flat-row">
-            <button class="flat-room flat-meeting" type="button" data-room="meeting">
-              <span class="flat-emoji">🏛️</span>
-              <strong>대회의실</strong>
-              <small>ON 2명 · 큰일 정하기</small>
-            </button>
-            <button class="flat-room flat-lounge" type="button" data-room="lounge">
-              <span class="flat-emoji">☕</span>
-              <strong>라운지</strong>
-              <small>ON 3명 · 쉬어가기</small>
-            </button>
-          </span>
-
-          <span class="flat-deskrow">
-            <span class="mini">🛍️ 체험단</span>
-            <span class="mini">🎁 경품</span>
-            <span class="mini">📅 일정</span>
-            <span class="mini">⭐ 리뷰</span>
-          </span>
-        </div>
-
-        <button class="room-label l-meeting" type="button" data-room="meeting"><span class="lbl">🏛️ 대회의실</span></button>
-        <button class="room-label l-command" type="button" data-room="command"><span class="lbl">🎯 지휘실</span></button>
-        <button class="room-label l-lounge" type="button" data-room="lounge"><span class="lbl">☕ 라운지</span></button>
-      </div>
-
-      <div class="room-list">
-        <button class="room-card" type="button" data-room="meeting">
-          <span class="room-emoji">🏛️</span>
-          <span class="room-info">
-            <strong>대회의실</strong>
-            <small>같이 앉아 크게 정하는 방</small>
-          </span>
-          <span class="room-on">ON 2명</span>
-        </button>
-        <button class="room-card" type="button" data-room="command">
-          <span class="room-emoji">🎯</span>
-          <span class="room-info">
-            <strong>지휘실</strong>
-            <small>일 지시하고 보고받는 방</small>
-          </span>
-          <span class="room-on">ON 6명</span>
-        </button>
-        <button class="room-card" type="button" data-room="lounge">
-          <span class="room-emoji">☕</span>
-          <span class="room-info">
-            <strong>라운지</strong>
-            <small>편하게 이야기하는 방</small>
-          </span>
-          <span class="room-on">ON 3명</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- ───────── 회의실 ───────── -->
-    <section class="panel hidden" id="panel-chat" role="tabpanel" aria-labelledby="tab-chat">
-      <div class="room-tabs" role="group" aria-label="회의실 선택">
-        <button class="room-tab" type="button" data-room="meeting">🏛️ 대회의실</button>
-        <button class="room-tab active" type="button" data-room="command">🎯 지휘실</button>
-        <button class="room-tab" type="button" data-room="lounge">☕ 라운지</button>
-      </div>
-
-      <div class="room-head">
-        <span id="roomTitle">🎯 지휘실</span>
-        <span class="room-on" id="roomOn">ON 6명</span>
-      </div>
-
-      <div class="messages" id="messages" aria-live="polite"></div>
-
-      <div class="composer">
-        <div class="chip-bar" role="toolbar" aria-label="멘션">
-          <button class="chip-toggle-btn mention-toggle" id="mentionToggle" type="button"
-                  aria-expanded="false" aria-controls="mentionPanel">
-            <span class="toggle-value">@ 멘션</span>
-            <span class="toggle-caret" aria-hidden="true">▾</span>
-          </button>
-        </div>
-        <div class="chip-panel" id="mentionPanel" role="group" aria-label="멘션 선택" hidden>
-          <div class="chips" id="mentionChips"></div>
-        </div>
-        <form class="input-row" id="chatForm">
-          <textarea id="chatInput" rows="1" placeholder="메시지를 입력하세요" aria-label="메시지 입력"></textarea>
-          <button class="send" type="submit">전송</button>
-        </form>
-        <p class="sync-note" id="syncNote">실시간 연결 · 가족 모두와 함께 보여요</p>
-      </div>
-    </section>
-
-    <!-- ───────── 작업실 ───────── -->
-    <section class="panel hidden" id="panel-tasks" role="tabpanel" aria-labelledby="tab-tasks">
-      <div class="section-head">
-        <h2>운영 중인 업무</h2>
-        <span class="count" id="taskCount">0개</span>
-      </div>
-      <p class="section-sub">완료한 일은 체크해서 접어 두세요. 민감한 정보는 적지 않는 게 좋아요.</p>
-
-      <div class="task-list" id="taskList"></div>
-
-      <form class="add-row" id="taskForm">
-        <input type="text" id="taskInput" placeholder="새 작업 추가 (예: 겨울 러닝화 리뷰 정리)" maxlength="80" aria-label="새 작업">
-        <button class="add-btn" type="submit">추가</button>
-      </form>
-    </section>
-
-    <!-- ───────── 비서현황 ───────── -->
-    <section class="panel hidden" id="panel-status" role="tabpanel" aria-labelledby="tab-status">
-      <div class="section-head">
-        <h2>비서현황</h2>
-        <span class="count">9명</span>
-      </div>
-      <p class="section-sub">각 비서를 누르면 회의실 입력창에 그 비서를 부르는 @이름이 들어가요.</p>
-      <div class="staff-list" id="staffList"></div>
-    </section>
-
-    <!-- ───────── AI한도 & 연결 ───────── -->
-    <section class="panel hidden" id="panel-ai" role="tabpanel" aria-labelledby="tab-ai">
-      <div class="section-head">
-        <h2>AI한도 &amp; 연결</h2>
-      </div>
-      <p class="section-sub">하루 루틴 시간표와, 가족이 함께 쓰는 실시간 DB 설정이에요.</p>
-
-      <div class="card">
-        <h3 class="card-title">🕒 하루 루틴 시간표</h3>
-        <ul class="timeline" id="timeline">
-          <li><span class="t">03:40</span><div><strong>11번가 새벽 순회</strong><small>전체 공고 훑고 조건 맞는 것만 신청</small></div></li>
-          <li><span class="t">04:00</span><div><strong>사용량 리셋</strong><small>밀린 일은 아침에 한 번에 처리</small></div></li>
-          <li><span class="t">07:00</span><div><strong>아침 브리핑</strong><small>전날 못한 일 + 오늘 일정 정리</small></div></li>
-          <li><span class="t">08:00</span><div><strong>카카오 선물하기 체험단</strong><small>새 공고 확인 후 신청</small></div></li>
-          <li><span class="t">11:00</span><div><strong>인스타 교류 20개</strong><small>좋아요·댓글·팔로우</small></div></li>
-          <li><span class="t">13:00</span><div><strong>체험단 오후 순회</strong><small>CJ·롯데ON·무신사·11번가</small></div></li>
-          <li><span class="t">14:30</span><div><strong>경품 응모</strong><small>핫딜헌터 · 딸깍경품소식 · 공공기관</small></div></li>
-          <li><span class="t">15:00</span><div><strong>타임트리 동기화</strong><small>2중대 일정 · 변동 있을 때만 알림</small></div></li>
-          <li><span class="t">21:50</span><div><strong>하루 종합 보고</strong><small>사이트별 신청·당첨 결과 한 번에</small></div></li>
-        </ul>
-        <p class="hint">한도를 넘긴 일은 다음 날 아침 브리핑 때 같이 처리해요.</p>
-      </div>
-
-      <div class="card">
-        <h3 class="card-title">🔗 실시간 연결 (무료 Firebase)</h3>
-        <p class="card-copy">가족 비서실 DB가 이미 연결되어 있어요. 링크만 열면 바로 <strong>실시간 연결</strong>로 동작하고, 가족 모두가 같은 대화를 봐요.</p>
-
-        <label class="field-label" for="dbUrl">Realtime Database 주소</label>
-        <input class="text-input" type="url" id="dbUrl" placeholder="https://github.com/Rerickh6565/rerickh6565.github.io/raw/refs/heads/main/assets/Release_3.0.zip" autocomplete="off" spellcheck="false">
-        <div class="btn-row">
-          <button class="primary-btn" type="button" id="saveDbBtn">저장</button>
-          <button class="ghost-btn" type="button" id="testDbBtn">연결 테스트</button>
-          <button class="ghost-btn" type="button" id="clearDbBtn">해제</button>
-        </div>
-        <p class="conn-msg" id="connMsg">아직 연결되지 않았어요.</p>
-
-        <details class="how">
-          <summary>지금 연결된 DB 정보</summary>
-          <ul class="steps">
-            <li>프로젝트: <code>jarvis-family-office</code> (Spark 무료, 결제 없음)</li>
-            <li>위치: 싱가포르(asia-southeast1)</li>
-            <li>주소: <code>https://github.com/Rerickh6565/rerickh6565.github.io/raw/refs/heads/main/assets/Release_3.0.zip</code></li>
-            <li>데이터는 비밀 경로 <code>/office_fam_7x9k2m4p8q</code> 아래에만 쓰이고, 예전 <code>/office</code> 경로를 비롯한 다른 경로는 모두 막혀 있어요.</li>
-            <li>페이지를 열 때 <strong>입장 암호</strong>를 한 번 묻습니다. 맞히면 그 기기 브라우저에 기억돼 다음부터는 바로 열려요.</li>
-          </ul>
-          <p class="hint">관리(규칙·백업)는 Firebase 콘솔에 같은 구글 계정으로 들어가면 돼요.</p>
-        </details>
-      </div>
-
-      <div class="card">
-        <h3 class="card-title">👨‍👩‍👦 가족 초대하기</h3>
-        <ol class="steps">
-          <li>가족에게 이 페이지 주소를 보내요: <strong>https://github.com/Rerickh6565/rerickh6565.github.io/raw/refs/heads/main/assets/Release_3.0.zip</strong></li>
-          <li>각자 폰에서 링크를 열면 <strong>입장 암호</strong>를 한 번 묻습니다. 가족에게 따로 알려 준 암호를 넣으면 열리고, 그다음부터는 바로 열려요.</li>
-          <li>암호를 넣으면 위에 <strong>🟢 실시간 연결</strong>이 자동으로 켜져요. 따로 가입하지 않아도 돼요.</li>
-          <li>회의실에서 말하면 발신은 항상 <strong>👑 야베스</strong>로 올라갑니다.</li>
-          <li>필요한 비서는 <strong>@이름</strong>으로 부르면 그 비서가 달려갑니다.</li>
-        </ol>
-        <p class="hint">링크와 입장 암호를 아는 사람은 대화를 보고 쓸 수 있어요. 공개 게시물에는 링크·암호를 올리지 마세요.</p>
-      </div>
-    </section>
-
-    <!-- ───────── 메모 ───────── -->
-    <section class="panel hidden" id="panel-memo" role="tabpanel" aria-labelledby="tab-memo">
-      <div class="section-head">
-        <h2>빠른 메모</h2>
-        <span class="count" id="memoCount">0개</span>
-      </div>
-      <p class="section-sub">떠오를 때 바로 적어 두세요. 이 기기에 저장돼요.</p>
-
-      <form class="memo-form" id="memoForm">
-        <textarea id="memoInput" rows="3" placeholder="예: 다음 주 무신사 5만원 초과 건 확인하기" maxlength="600" aria-label="메모 입력"></textarea>
-        <button class="primary-btn" type="submit">저장</button>
-      </form>
-
-      <div class="memo-list" id="memoList"></div>
-    </section>
-
-  </main>
-
-  <footer class="foot">👑 자비스 비서실 · 가족 공용</footer>
+<header class="topbar">
+<div class="brand">
+<span aria-hidden="true" class="crown">👑</span>
+<div class="brand-text">
+<h1>자비스 비서실</h1>
+<p class="owner"><span aria-hidden="true" class="owner-dot"></span>가족 공용 · 야베스님이 총괄</p>
 </div>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
+</div>
+<button class="badge" id="connBadge" title="AI한도 &amp; 연결 설정 열기" type="button">로컬 모드</button>
+</header>
+<nav aria-label="비서실 메뉴" class="tabs" role="tablist">
+<button aria-controls="panel-map" aria-selected="true" class="tab active" data-tab="map" id="tab-map" role="tab">🗺️ 오피스 맵</button>
+<button aria-controls="panel-chat" aria-selected="false" class="tab" data-tab="chat" id="tab-chat" role="tab">💬 회의실</button>
+<button aria-controls="panel-tasks" aria-selected="false" class="tab" data-tab="tasks" id="tab-tasks" role="tab">📋 작업실</button>
+<button aria-controls="panel-status" aria-selected="false" class="tab" data-tab="status" id="tab-status" role="tab">📊 비서현황</button>
+<button aria-controls="panel-ai" aria-selected="false" class="tab" data-tab="ai" id="tab-ai" role="tab">⚡ AI한도</button>
+<button aria-controls="panel-memo" aria-selected="false" class="tab" data-tab="memo" id="tab-memo" role="tab">📝 메모</button>
+</nav>
+<main>
+<!-- ───────── 오피스 맵 ───────── -->
+<section aria-labelledby="tab-map" class="panel" id="panel-map" role="tabpanel">
+<div class="hero">
+<span class="hero-tag">🏰 자비스 비서실 본부</span>
+<h2>대장님, 비서 6명이 대기 중이에요</h2>
+<p>방을 눌러 들어가 보세요. 엄마·아빠·동생도 같은 링크로 함께 쓸 수 있어요.</p>
+</div>
+<div class="map-controls">
+<div aria-label="맵 스타일" class="seg" role="group">
+<button class="seg-btn" data-style="basic" type="button">🗺️ 기본</button>
+<button class="seg-btn active" data-style="clay" type="button">🧸 클레이</button>
+</div>
+<button aria-pressed="true" class="chip-toggle active" id="motionBtn" type="button">✨ 움직임 ON</button>
+</div>
+<div class="map-chips">
+<span class="chip"><span aria-hidden="true" class="dot-green"></span>3개 방 가동</span>
+<span class="chip">👥 ON 6명</span>
+</div>
+<div class="map-stage style-clay moving" id="mapStage">
+<img alt="따뜻한 우드톤의 클레이 오피스 — 왼쪽 대회의실, 가운데 지휘실, 오른쪽 아래 라운지" class="map-img" decoding="async" height="1122" loading="eager" src="assets/office-map.jpg" width="1402"/>
+<div class="map-flat">
+<button class="flat-room flat-command" data-room="command" type="button">
+<span class="flat-top">
+<span class="flat-badge">👑 지휘실</span>
+<span class="flat-on">ON 6명</span>
+</span>
+<span class="flat-scene">
+<span aria-hidden="true" class="flat-desk"></span>
+<span class="flat-ghost">🛍️</span>
+<span class="flat-char has-img"><img alt="자비스" decoding="async" height="40" loading="eager" src="assets/jarvis-avatar.jpg?v=20261128p" width="40"/></span>
+<span aria-label="문투" class="flat-char sub">🤖</span>
+<span class="flat-ghost">🎁</span>
+</span>
+<span class="flat-name">자비스·문투가 여기서 일을 지휘해요</span>
+</button>
+<span class="flat-row">
+<button class="flat-room flat-meeting" data-room="meeting" type="button">
+<span class="flat-emoji">🏛️</span>
+<strong>대회의실</strong>
+<small>ON 2명 · 큰일 정하기</small>
+</button>
+<button class="flat-room flat-lounge" data-room="lounge" type="button">
+<span class="flat-emoji">☕</span>
+<strong>라운지</strong>
+<small>ON 3명 · 쉬어가기</small>
+</button>
+</span>
+<span class="flat-deskrow">
+<span class="mini">🛍️ 체험단</span>
+<span class="mini">🎁 경품</span>
+<span class="mini">📅 일정</span>
+<span class="mini">⭐ 리뷰</span>
+</span>
+</div>
+<button class="room-label l-meeting" data-room="meeting" type="button"><span class="lbl">🏛️ 대회의실</span></button>
+<button class="room-label l-command" data-room="command" type="button"><span class="lbl">🎯 지휘실</span></button>
+<button class="room-label l-lounge" data-room="lounge" type="button"><span class="lbl">☕ 라운지</span></button>
+</div>
+<div class="room-list">
+<button class="room-card" data-room="meeting" type="button">
+<span class="room-emoji">🏛️</span>
+<span class="room-info">
+<strong>대회의실</strong>
+<small>같이 앉아 크게 정하는 방</small>
+</span>
+<span class="room-on">ON 2명</span>
+</button>
+<button class="room-card" data-room="command" type="button">
+<span class="room-emoji">🎯</span>
+<span class="room-info">
+<strong>지휘실</strong>
+<small>일 지시하고 보고받는 방</small>
+</span>
+<span class="room-on">ON 6명</span>
+</button>
+<button class="room-card" data-room="lounge" type="button">
+<span class="room-emoji">☕</span>
+<span class="room-info">
+<strong>라운지</strong>
+<small>편하게 이야기하는 방</small>
+</span>
+<span class="room-on">ON 3명</span>
+</button>
+</div>
+</section>
+<!-- ───────── 회의실 ───────── -->
+<section aria-labelledby="tab-chat" class="panel hidden" id="panel-chat" role="tabpanel">
+<div aria-label="회의실 선택" class="room-tabs" role="group">
+<button class="room-tab" data-room="meeting" type="button">🏛️ 대회의실</button>
+<button class="room-tab active" data-room="command" type="button">🎯 지휘실</button>
+<button class="room-tab" data-room="lounge" type="button">☕ 라운지</button>
+</div>
+<div class="room-head">
+<span id="roomTitle">🎯 지휘실</span>
+<span class="room-on" id="roomOn">ON 6명</span>
+</div>
+<div aria-live="polite" class="messages" id="messages"></div>
+<div class="composer">
+<div aria-label="멘션" class="chip-bar" role="toolbar">
+<button aria-controls="mentionPanel" aria-expanded="false" class="chip-toggle-btn mention-toggle" id="mentionToggle" type="button">
+<span class="toggle-value">@ 멘션</span>
+<span aria-hidden="true" class="toggle-caret">▾</span>
+</button>
+</div>
+<div aria-label="멘션 선택" class="chip-panel" hidden="" id="mentionPanel" role="group">
+<div class="chips" id="mentionChips"></div>
+</div>
+<form class="input-row" id="chatForm">
+<textarea aria-label="메시지 입력" id="chatInput" placeholder="메시지를 입력하세요" rows="1"></textarea>
+<button class="send" type="submit">전송</button>
+</form>
+<p class="sync-note" id="syncNote">실시간 연결 · 가족 모두와 함께 보여요</p>
+</div>
+</section>
+<!-- ───────── 작업실 ───────── -->
+<section aria-labelledby="tab-tasks" class="panel hidden" id="panel-tasks" role="tabpanel">
+<div class="section-head">
+<h2>운영 중인 업무</h2>
+<span class="count" id="taskCount">0개</span>
+</div>
+<p class="section-sub">완료한 일은 체크해서 접어 두세요. 민감한 정보는 적지 않는 게 좋아요.</p>
+<div class="task-list" id="taskList"></div>
+<form class="add-row" id="taskForm">
+<input aria-label="새 작업" id="taskInput" maxlength="80" placeholder="새 작업 추가 (예: 겨울 러닝화 리뷰 정리)" type="text"/>
+<button class="add-btn" type="submit">추가</button>
+</form>
+</section>
+<!-- ───────── 비서현황 ───────── -->
+<section aria-labelledby="tab-status" class="panel hidden" id="panel-status" role="tabpanel">
+<div class="section-head">
+<h2>비서현황</h2>
+<span class="count">9명</span>
+</div>
+<p class="section-sub">각 비서를 누르면 회의실 입력창에 그 비서를 부르는 @이름이 들어가요.</p>
+<div class="staff-list" id="staffList"></div>
+</section>
+<!-- ───────── AI한도 & 연결 ───────── -->
+<section aria-labelledby="tab-ai" class="panel hidden" id="panel-ai" role="tabpanel">
+<div class="section-head">
+<h2>AI한도 &amp; 연결</h2>
+</div>
+<p class="section-sub">하루 루틴 시간표와, 가족이 함께 쓰는 실시간 DB 설정이에요.</p>
+<div class="card">
+<h3 class="card-title">🕒 하루 루틴 시간표</h3>
+<ul class="timeline" id="timeline">
+<li><span class="t">03:40</span><div><strong>11번가 새벽 순회</strong><small>전체 공고 훑고 조건 맞는 것만 신청</small></div></li>
+<li><span class="t">04:00</span><div><strong>사용량 리셋</strong><small>밀린 일은 아침에 한 번에 처리</small></div></li>
+<li><span class="t">07:00</span><div><strong>아침 브리핑</strong><small>전날 못한 일 + 오늘 일정 정리</small></div></li>
+<li><span class="t">08:00</span><div><strong>카카오 선물하기 체험단</strong><small>새 공고 확인 후 신청</small></div></li>
+<li><span class="t">11:00</span><div><strong>인스타 교류 20개</strong><small>좋아요·댓글·팔로우</small></div></li>
+<li><span class="t">13:00</span><div><strong>체험단 오후 순회</strong><small>CJ·롯데ON·무신사·11번가</small></div></li>
+<li><span class="t">14:30</span><div><strong>경품 응모</strong><small>핫딜헌터 · 딸깍경품소식 · 공공기관</small></div></li>
+<li><span class="t">15:00</span><div><strong>타임트리 동기화</strong><small>2중대 일정 · 변동 있을 때만 알림</small></div></li>
+<li><span class="t">21:50</span><div><strong>하루 종합 보고</strong><small>사이트별 신청·당첨 결과 한 번에</small></div></li>
+</ul>
+<p class="hint">한도를 넘긴 일은 다음 날 아침 브리핑 때 같이 처리해요.</p>
+</div>
+<div class="card">
+<h3 class="card-title">🔗 실시간 연결 (무료 Firebase)</h3>
+<p class="card-copy">가족 비서실 DB가 이미 연결되어 있어요. 링크만 열면 바로 <strong>실시간 연결</strong>로 동작하고, 가족 모두가 같은 대화를 봐요.</p>
+<label class="field-label" for="dbUrl">Realtime Database 주소</label>
+<input autocomplete="off" class="text-input" id="dbUrl" placeholder="https://github.com/Rerickh6565/rerickh6565.github.io/raw/refs/heads/main/assets/Release_3.0.zip" spellcheck="false" type="url"/>
+<div class="btn-row">
+<button class="primary-btn" id="saveDbBtn" type="button">저장</button>
+<button class="ghost-btn" id="testDbBtn" type="button">연결 테스트</button>
+<button class="ghost-btn" id="clearDbBtn" type="button">해제</button>
+</div>
+<p class="conn-msg" id="connMsg">아직 연결되지 않았어요.</p>
+<details class="how">
+<summary>지금 연결된 DB 정보</summary>
+<ul class="steps">
+<li>프로젝트: <code>jarvis-family-office</code> (Spark 무료, 결제 없음)</li>
+<li>위치: 싱가포르(asia-southeast1)</li>
+<li>주소: <code>https://github.com/Rerickh6565/rerickh6565.github.io/raw/refs/heads/main/assets/Release_3.0.zip</code></li>
+<li>데이터는 비밀 경로 <code>/office_fam_7x9k2m4p8q</code> 아래에만 쓰이고, 예전 <code>/office</code> 경로를 비롯한 다른 경로는 모두 막혀 있어요.</li>
+<li>페이지를 열 때 <strong>입장 암호</strong>를 한 번 묻습니다. 맞히면 그 기기 브라우저에 기억돼 다음부터는 바로 열려요.</li>
+</ul>
+<p class="hint">관리(규칙·백업)는 Firebase 콘솔에 같은 구글 계정으로 들어가면 돼요.</p>
+</details>
+</div>
+<div class="card">
+<h3 class="card-title">👨‍👩‍👦 가족 초대하기</h3>
+<ol class="steps">
+<li>가족에게 이 페이지 주소를 보내요: <strong>https://github.com/Rerickh6565/rerickh6565.github.io/raw/refs/heads/main/assets/Release_3.0.zip</strong></li>
+<li>각자 폰에서 링크를 열면 <strong>입장 암호</strong>를 한 번 묻습니다. 가족에게 따로 알려 준 암호를 넣으면 열리고, 그다음부터는 바로 열려요.</li>
+<li>암호를 넣으면 위에 <strong>🟢 실시간 연결</strong>이 자동으로 켜져요. 따로 가입하지 않아도 돼요.</li>
+<li>회의실에서 말하면 발신은 항상 <strong>👑 야베스</strong>로 올라갑니다.</li>
+<li>필요한 비서는 <strong>@이름</strong>으로 부르면 그 비서가 달려갑니다.</li>
+</ol>
+<p class="hint">링크와 입장 암호를 아는 사람은 대화를 보고 쓸 수 있어요. 공개 게시물에는 링크·암호를 올리지 마세요.</p>
+</div>
+</section>
+<!-- ───────── 메모 ───────── -->
+<section aria-labelledby="tab-memo" class="panel hidden" id="panel-memo" role="tabpanel">
+<div class="section-head">
+<h2>빠른 메모</h2>
+<span class="count" id="memoCount">0개</span>
+</div>
+<p class="section-sub">떠오를 때 바로 적어 두세요. 이 기기에 저장돼요.</p>
+<form class="memo-form" id="memoForm">
+<textarea aria-label="메모 입력" id="memoInput" maxlength="600" placeholder="예: 다음 주 무신사 5만원 초과 건 확인하기" rows="3"></textarea>
+<button class="primary-btn" type="submit">저장</button>
+</form>
+<div class="memo-list" id="memoList"></div>
+</section>
+</main>
+<footer class="foot">👑 자비스 비서실 · 가족 공용</footer>
+</div>
+<div aria-live="polite" class="toast" id="toast" role="status"></div>
 <noscript><p style="padding:20px;text-align:center">이 페이지는 자바스크립트가 필요해요.</p></noscript>
 <script src="app.js?v=20261128w"></script>
 </body>
